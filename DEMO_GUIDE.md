@@ -4,6 +4,8 @@
 
 This guide explains the new interactive demo feature that walks users through training and running a Transformer language model with educational explanations.
 
+**Note:** This demo is for educational purposes. The model currently does not achieve effective learning (see main README for details), but demonstrates the complete training pipeline and infrastructure.
+
 ## What Was Changed
 
 ### Project Restructure

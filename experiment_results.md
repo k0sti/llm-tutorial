@@ -120,17 +120,18 @@ Despite 100K characters (52x more data):
 
 ### Immediate Actions
 
-1. **Use Config 4 parameters** (best so far):
+1. **Use Config 4 parameters** (best of experiments, though still shows minimal learning):
    ```bash
    --d-model 64 --n-layers 2 --d-ff 256 \
    --batch-size 16 --learning-rate 0.0001
    ```
 
-2. **But investigate training code:**
-   - Check if gradients are flowing
-   - Verify weight updates happening
+2. **Priority: Investigate training code** (hyperparameter tuning alone won't fix this):
+   - Check if gradients are flowing properly
+   - Verify weight updates are happening
    - Add gradient norm logging
-   - Test with tiny overfitting experiment
+   - Test with tiny overfitting experiment (should memorize small dataset)
+   - Compare against reference implementation
 
 ### For Better Learning
 

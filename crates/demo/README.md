@@ -2,6 +2,22 @@
 
 An interactive terminal application that walks you through training and running a Transformer language model from scratch with **adaptive training** and **configurable parameters**.
 
+## ⚠️ Educational Purpose
+
+**Note:** This demo shows how transformer training works, but the model currently does not learn effectively (see main README). The generated text will be mostly random. Use this to **learn the process**, not to generate quality text.
+
+**What you'll learn:**
+- How transformers are structured
+- How training loops work
+- What adaptive training means
+- How to tune hyperparameters
+- Why convergence is important
+
+**What won't work well:**
+- Coherent text generation
+- Pattern learning from data
+- Language modeling quality
+
 ## Features
 
 - 🎨 **Colorful Terminal UI** - Beautiful colored output for better readability
@@ -148,24 +164,33 @@ This ensures:
 - Difficult tasks get more compute automatically
 - Time/epoch budgets prevent runaway training
 
-## Tips for Better Learning
+## Why Model Shows "MINIMAL Learning"
 
-The model may show "MINIMAL learning" because:
+**Current Status:** All configurations show minimal learning regardless of hyperparameters.
 
-1. **Too little data** - 1,900 chars is very small
-   - Solution: Use `--repeat-data 10` or larger file
+Experiments with 100KB Shakespeare dataset found:
+- Loss plateaus at ~4.5-4.6 (should be ~2-3 for good learning)
+- Best config: `--d-model 64 --n-layers 2 --learning-rate 0.0001`
+- Even best config only finds 2 matching patterns
 
-2. **Too few epochs** - Default 20-200 may not be enough
-   - Solution: Increase `--initial-epochs 50 --max-epochs 500`
+**Root cause appears to be:**
+- Training/optimization implementation issue
+- Not hyperparameter tuning problem
+- Architecture is correct, but convergence broken
 
-3. **Model too large** - 613K params for 9K tokens overfits
-   - Solution: Try smaller model (`--d-model 64 --n-layers 2`)
+**For learning purposes, you can still:**
+- Experiment with different parameters
+- See how adaptive training works
+- Understand the training process
+- Learn what metrics indicate learning
 
-4. **Model too small** - Can't capture patterns
-   - Solution: Increase `--d-model 256 --n-layers 4`
+**To actually fix learning:**
+- Investigate gradient flow
+- Debug optimizer implementation
+- Test with synthetic data
+- Add detailed training diagnostics
 
-5. **Learning rate issues** - May need tuning
-   - Solution: Try `--learning-rate 0.0005` or `0.002`
+See `experiment_results.md` for detailed analysis of 5 parameter configurations.
 
 ## Performance
 
@@ -213,7 +238,7 @@ All critical operations show `[TIME.Ts]` timestamps:
 **Solution**: Use `--non-interactive` and reduce `--max-epochs`
 
 ### "MINIMAL learning" result
-**Solution**: See "Tips for Better Learning" above
+**Status**: This is expected with current implementation. See "Why Model Shows MINIMAL Learning" section above for details.
 
 ## Next Steps
 

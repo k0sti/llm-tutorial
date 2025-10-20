@@ -2,6 +2,39 @@
 
 A from-scratch implementation of a transformer-based language model in Rust, built for educational purposes.
 
+## ⚠️ Current Status
+
+**This is an educational implementation demonstrating transformer architecture and training loops.**
+
+**What Works:**
+- ✅ Complete transformer architecture (attention, FFN, layer norm, residual connections)
+- ✅ Character-level tokenizer
+- ✅ Training infrastructure with Adam optimizer
+- ✅ Text generation with sampling strategies
+- ✅ Model save/load functionality
+- ✅ Interactive demo with adaptive training
+- ✅ 139 comprehensive tests passing
+
+**Known Issue:**
+- ⚠️ **Model does not learn effectively** - loss plateaus around 4.5-4.6 instead of converging to 2-3
+- Generated text is mostly random noise, not coherent language
+- Experiments with various hyperparameters show minimal improvement
+- Likely issue: gradient flow, optimizer implementation, or training loop bug
+
+**Use this project to:**
+- Learn transformer architecture implementation
+- Understand attention mechanisms
+- Study training loop structure
+- See adaptive training strategies
+- Explore parameter tuning approaches
+
+**Do NOT expect:**
+- Production-quality text generation
+- Coherent language modeling
+- State-of-the-art results
+
+This is a **work in progress** - the architecture is correct, but training convergence needs investigation and fixes.
+
 ## 🎯 Quick Start
 
 **New to this project? Start with the interactive demo:**
@@ -230,13 +263,18 @@ The model supports multiple sampling strategies:
 
 ## Future Enhancements
 
-Potential improvements:
-- Full backpropagation through all layers
+**Critical (to fix learning):**
+- Investigate and fix training convergence issue
+- Debug gradient flow through layers
+- Verify backpropagation implementation
+- Test with toy problems to isolate issues
+- Add gradient norm logging and monitoring
+
+**Nice to have:**
 - Learning rate scheduling
 - Validation set evaluation
 - Beam search for generation
 - Byte-pair encoding tokenizer
-- Larger models and datasets
 - Training metrics visualization
 - Configuration file support
 
