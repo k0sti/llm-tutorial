@@ -1,0 +1,9 @@
+[   0.0s] ✓ 100000 characters loaded
+[   0.0s] 📊 Round 1: Training for 20 epochs...
+[   0.0s] Epoch 4/20 (total: 4): Loss = 4.65 [░░░░░░░░░░░░░░░░░░░░][   0.0s] Epoch 8/20 (total: 8): Loss = 4.65 [█░░░░░░░░░░░░░░░░░░░][   0.0s] Epoch 12/20 (total: 12): Loss = 4.65 [██░░░░░░░░░░░░░░░░░░][   0.0s] Epoch 16/20 (total: 16): Loss = 4.65 [███░░░░░░░░░░░░░░░░░][   0.0s] Epoch 20/20 (total: 20): Loss = 4.64 [████░░░░░░░░░░░░░░░░]
+[  11.5s] 📊 Round 2: Training for 40 epochs...
+[  11.5s] Epoch 8/40 (total: 28): Loss = 4.64 [█████░░░░░░░░░░░░░░░][  11.5s] Epoch 16/40 (total: 36): Loss = 4.65 [███████░░░░░░░░░░░░░][  11.5s] Epoch 24/40 (total: 44): Loss = 4.65 [████████░░░░░░░░░░░░][  11.5s] Epoch 32/40 (total: 52): Loss = 4.64 [██████████░░░░░░░░░░][  11.5s] Epoch 40/40 (total: 60): Loss = 4.65 [████████████░░░░░░░░]
+  • Vocabulary overlap: 8%
+  • Total matching patterns found: 0
+  ! Only 0 matching patterns found
+Total time (excluding pauses): 34.6s

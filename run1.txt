@@ -1,0 +1,11 @@
+[   0.0s] 📊 Round 1: Training for 30 epochs...
+[   0.0s] Epoch 6/30 (total: 6): Loss = 4.29 [░░░░░░░░░░░░░░░░░░░░][   0.0s] Epoch 12/30 (total: 12): Loss = 4.29 [█░░░░░░░░░░░░░░░░░░░][   0.0s] Epoch 18/30 (total: 18): Loss = 4.29 [█░░░░░░░░░░░░░░░░░░░][   0.0s] Epoch 24/30 (total: 24): Loss = 4.29 [██░░░░░░░░░░░░░░░░░░][   0.0s] Epoch 30/30 (total: 30): Loss = 4.28 [███░░░░░░░░░░░░░░░░░]
+[  10.7s] 📊 Round 2: Training for 60 epochs...
+[  10.7s] Epoch 12/60 (total: 42): Loss = 4.29 [████░░░░░░░░░░░░░░░░][  10.7s] Epoch 24/60 (total: 54): Loss = 4.28 [█████░░░░░░░░░░░░░░░][  10.7s] Epoch 36/60 (total: 66): Loss = 4.28 [██████░░░░░░░░░░░░░░][  10.7s] Epoch 48/60 (total: 78): Loss = 4.28 [███████░░░░░░░░░░░░░][  10.7s] Epoch 60/60 (total: 90): Loss = 4.27 [█████████░░░░░░░░░░░]
+[  31.9s] 📊 Round 3: Training for 79 epochs...
+[  31.9s] Epoch 15/79 (total: 105): Loss = 4.27 [██████████░░░░░░░░░░][  31.9s] Epoch 30/79 (total: 120): Loss = 4.27 [████████████░░░░░░░░][  31.9s] Epoch 45/79 (total: 135): Loss = 4.26 [█████████████░░░░░░░][  31.9s] Epoch 60/79 (total: 150): Loss = 4.27 [███████████████░░░░░][  31.9s] Epoch 75/79 (total: 165): Loss = 4.26 [████████████████░░░░][  31.9s] Epoch 79/79 (total: 169): Loss = 4.26 [████████████████░░░░]
+  • Vocabulary overlap: 9%
+  • Total matching patterns found: 0
+PROOF OF LEARNING:
+  ! Only 0 matching patterns found
+Total time (excluding pauses): 60.2s

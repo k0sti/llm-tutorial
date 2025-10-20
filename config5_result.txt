@@ -1,0 +1,7 @@
+[   0.0s] ✓ 100000 characters loaded
+[   0.0s] 📊 Round 1: Training for 10 epochs...
+[   0.0s] Epoch 2/10 (total: 2): Loss = 4.53 [░░░░░░░░░░░░░░░░░░░░][   0.0s] Epoch 4/10 (total: 4): Loss = 4.53 [░░░░░░░░░░░░░░░░░░░░][   0.0s] Epoch 6/10 (total: 6): Loss = 4.53 [█░░░░░░░░░░░░░░░░░░░][   0.0s] Epoch 8/10 (total: 8): Loss = 4.52 [█░░░░░░░░░░░░░░░░░░░][   0.0s] Epoch 10/10 (total: 10): Loss = 4.52 [██░░░░░░░░░░░░░░░░░░]
+  • Vocabulary overlap: 8%
+  • Total matching patterns found: 0
+  ! Only 0 matching patterns found
+Total time (excluding pauses): 52.9s
