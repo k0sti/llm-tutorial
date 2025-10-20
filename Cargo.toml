@@ -1,9 +1,11 @@
-[package]
-name = "llm_tutorial"
-version = "0.1.0"
-edition = "2024"
+[workspace]
+members = [
+    "crates/llm",
+    "crates/demo",
+]
+resolver = "2"
 
-[dependencies]
+[workspace.dependencies]
 ndarray = "0.16"
 ndarray-rand = "0.15"
 rand = "0.8"

@@ -2,6 +2,16 @@
 
 A from-scratch implementation of a transformer-based language model in Rust, built for educational purposes.
 
+## 🎯 Quick Start
+
+**New to this project? Start with the interactive demo:**
+
+```bash
+cargo run --release -p demo
+```
+
+The demo provides a colorful, step-by-step walkthrough of training and running an LLM, with explanations of each component and proof that the model learns!
+
 ## Project Status
 
 **Phase 1 Complete** ✓ (Architecture Implementation)
@@ -48,17 +58,38 @@ Output Logits
 - **Causal Masking**: Ensures autoregressive property for text generation
 - **Character-Level Tokenization**: Simple tokenizer for MVP
 
+## Project Structure
+
+This is a Cargo workspace with two crates:
+
+- **`crates/llm`** - Core LLM library with all the implementation
+- **`crates/demo`** - Interactive terminal demo that teaches how LLMs work
+
 ## Usage
 
-### Demo the Model
+### 🎨 Interactive Demo (Recommended for Learning)
+
+The interactive demo walks you through the entire LLM pipeline:
+
 ```bash
-cargo run -- demo
+cargo run --release -p demo
 ```
 
-### Train the Model
-Train on your own text data:
+Features:
+- Colorful terminal UI with step-by-step explanations
+- Covers data loading, tokenization, architecture, training, and generation
+- Proves the model learned from training data with statistical analysis
+- Great for understanding how transformers work
+
+See [crates/demo/README.md](crates/demo/README.md) for details.
+
+### 🛠️ CLI Tools (For Advanced Usage)
+
+The LLM crate also provides command-line tools:
+
+#### Train a Model
 ```bash
-cargo run -- train sample.txt
+cargo run --release -p llm -- train sample.txt
 ```
 
 This will:
@@ -67,23 +98,26 @@ This will:
 - Save the model to `checkpoints/model`
 - Display training progress and sample generations
 
-### Generate Text
-Generate text from a trained model:
+#### Generate Text
 ```bash
-cargo run -- generate "The quick"
+cargo run --release -p llm -- generate "The quick"
 ```
 
-The generation supports:
-- Temperature control (default: 0.8)
-- Top-k sampling (default: 40)
-- Top-p (nucleus) sampling
+#### Architecture Demo
+```bash
+cargo run --release -p llm -- demo
+```
 
 ## Dependencies
 
+**Core library (`crates/llm`):**
 - `ndarray` - N-dimensional arrays for tensor operations
 - `ndarray-rand` - Random array initialization
 - `rand` - Random number generation
 - `serde` / `serde_json` - Serialization (for model checkpoints)
+
+**Interactive demo (`crates/demo`):**
+- `colored` - Colorful terminal output
 
 ## Model Parameters
 
@@ -99,18 +133,31 @@ Default configuration (configurable):
 ## File Structure
 
 ```
-src/
-├── main.rs         - CLI entry point and train/generate functions
-├── lib.rs          - Module declarations
-├── layers.rs       - Neural network building blocks (Linear, LayerNorm, etc.)
-├── attention.rs    - Multi-head attention mechanism
-├── model.rs        - Transformer architecture
-├── tokenizer.rs    - Character-level tokenizer
-├── data.rs         - Data loading utilities
-├── optimizer.rs    - Adam optimizer implementation
-├── training.rs     - Training loop and loss computation
-├── generation.rs   - Text generation with sampling strategies
-└── checkpoint.rs   - Model save/load functionality
+llm-tutorial/
+├── crates/
+│   ├── llm/                    - Core LLM library
+│   │   ├── src/
+│   │   │   ├── main.rs         - CLI entry point
+│   │   │   ├── lib.rs          - Module declarations
+│   │   │   ├── layers.rs       - Neural network layers
+│   │   │   ├── attention.rs    - Multi-head attention
+│   │   │   ├── model.rs        - Transformer architecture
+│   │   │   ├── tokenizer.rs    - Character tokenizer
+│   │   │   ├── data.rs         - Data loading
+│   │   │   ├── optimizer.rs    - Adam optimizer
+│   │   │   ├── training.rs     - Training loop
+│   │   │   ├── generation.rs   - Text generation
+│   │   │   └── checkpoint.rs   - Model persistence
+│   │   └── tests/              - Comprehensive test suite
+│   │
+│   └── demo/                   - Interactive demo
+│       ├── src/
+│       │   └── main.rs         - Interactive terminal app
+│       └── README.md           - Demo documentation
+│
+├── sample.txt                  - Sample training data
+├── shakespeare.txt             - Shakespeare training data
+└── Cargo.toml                  - Workspace configuration
 ```
 
 ## Building from Source
@@ -121,11 +168,11 @@ cargo build --release
 
 ## Testing
 
-This project includes **comprehensive test coverage** with **164+ tests** covering all modules.
+The LLM crate includes **comprehensive test coverage** with **136+ tests** covering all modules.
 
 ### Test Philosophy
 
-**All tests are separated from implementation code** in the dedicated `tests/` directory. This design choice:
+**All tests are separated from implementation code** in the dedicated `tests/` directory (`crates/llm/tests/`). This design choice:
 - Reduces git conflicts when test and implementation are developed by different people
 - Provides clearer responsibility separation
 - Makes tests easier to find and maintain
@@ -136,11 +183,14 @@ See [TESTING.md](TESTING.md) for detailed testing guidelines and philosophy.
 ### Running Tests
 
 ```bash
-# Run all tests
+# Run all tests in the workspace
 cargo test
 
+# Run tests for specific crate
+cargo test -p llm
+
 # Run specific test module
-cargo test test_tokenizer
+cargo test -p llm test_tokenizer
 
 # Run with output
 cargo test -- --nocapture
@@ -151,15 +201,16 @@ cargo test test_tokenizer::test_encode_decode_round_trip
 
 ### Test Coverage
 
-- **test_tokenizer.rs** - Character tokenizer (18 tests)
-- **test_layers.rs** - Neural network layers (21 tests)
-- **test_attention.rs** - Multi-head attention (19 tests)
-- **test_data.rs** - Data loading (18 tests)
-- **test_model.rs** - Transformer model (23 tests)
-- **test_optimizer.rs** - Adam optimizer (18 tests)
-- **test_training.rs** - Training loop (14 tests)
-- **test_generation.rs** - Text generation (18 tests)
-- **test_checkpoint.rs** - Model persistence (15 tests)
+Tests are located in `crates/llm/tests/`:
+- **test_tokenizer.rs** - Character tokenizer
+- **test_layers.rs** - Neural network layers
+- **test_attention.rs** - Multi-head attention
+- **test_data.rs** - Data loading
+- **test_model.rs** - Transformer model
+- **test_optimizer.rs** - Adam optimizer
+- **test_training.rs** - Training loop
+- **test_generation.rs** - Text generation
+- **test_checkpoint.rs** - Model persistence
 
 ## Training Details
 

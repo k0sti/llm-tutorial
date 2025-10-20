@@ -13,3 +13,4 @@ pub use tokenizer::CharTokenizer;
 pub use training::Trainer;
 pub use generation::{generate_text, GenerationConfig};
 pub use checkpoint::{save_checkpoint, load_checkpoint};
+pub use data::DataLoader;
