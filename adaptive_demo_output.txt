@@ -1,0 +1,204 @@
+warning: creating a shared reference to mutable static
+   --> crates/demo/src/main.rs:102:30
+    |
+102 |         if let Some(state) = &DEMO_STATE {
+    |                              ^^^^^^^^^^^ shared reference to mutable static
+    |
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+    = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+    = note: `#[warn(static_mut_refs)]` on by default
+help: use `&raw const` instead to create a raw pointer
+    |
+102 |         if let Some(state) = &raw const DEMO_STATE {
+    |                               +++++++++
+
+warning: creating a shared reference to mutable static
+   --> crates/demo/src/main.rs:112:30
+    |
+112 |         if let Some(state) = &DEMO_STATE {
+    |                              ^^^^^^^^^^^ shared reference to mutable static
+    |
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+    = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+help: use `&raw const` instead to create a raw pointer
+    |
+112 |         if let Some(state) = &raw const DEMO_STATE {
+    |                               +++++++++
+
+warning: creating a shared reference to mutable static
+   --> crates/demo/src/main.rs:121:9
+    |
+121 |         DEMO_STATE.as_ref().map(|s| s.non_interactive).unwrap_or(false)
+    |         ^^^^^^^^^^^^^^^^^^^ shared reference to mutable static
+    |
+    = note: for more information, see <https://doc.rust-lang.org/edition-guide/rust-2024/static-mut-references.html>
+    = note: shared references to mutable statics are dangerous; it's undefined behavior if the static is mutated or if a mutable reference is created for it while the shared reference lives
+
+warning: `demo` (bin "demo") generated 3 warnings
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running `target/release/demo --non-interactive --repeat-data 5 --initial-epochs 30 --max-time-seconds 180`
+
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║        🤖  TRANSFORMER LANGUAGE MODEL DEMO  🤖                ║
+║                                                               ║
+║            Learn How LLMs Work - Step by Step                ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+[   0.0s] 
+🎯 Welcome to the Interactive LLM Demo!
+═══════════════════════════════════════
+
+This demo will walk you through:
+  1. Understanding the training data
+  2. Tokenization process
+  3. Model architecture
+  4. Training the model (adaptive)
+  5. Text generation
+  6. Proving the model learned
+
+Custom configuration:
+  d_model=128, n_layers=3, n_heads=4
+  initial_epochs=30, max_epochs=200, target_loss=2.5
+
+
+
+
+[   0.0s] ┌─────────────────────────────────────────┐
+│  STEP 1: Understanding the Training Data │
+└─────────────────────────────────────────┘
+
+What is training data?
+Training data is text that the model will learn patterns from.
+For this demo, we'll use Shakespeare's writing.
+
+
+[   0.0s] Loading shakespeare.txt...
+[   0.0s] ✓ Repeated training data 5x: 1898 → 9490 characters
+
+Sample text:
+"To be, or not to be, that is the question:
+Whether 'tis nobler in the mind to suffer
+The slings and arrows of outrageous fortune,
+Or to take arms against a sea of troubles
+And by opposing end them. To..."
+
+Why this matters:
+The model will learn:
+  • Which characters commonly follow others
+  • Word patterns and structure
+  • Writing style and vocabulary
+
+
+
+
+[   0.0s] ┌──────────────────────────────┐
+│  STEP 2: Tokenization Process │
+└──────────────────────────────┘
+
+What is tokenization?
+Computers don't understand text - they work with numbers.
+Tokenization converts text into numerical tokens.
+
+We'll use character-level tokenization:
+  • Each unique character gets a number (ID)
+  • Text becomes a sequence of these IDs
+  • The model learns to predict the next ID
+
+
+[   0.0s] Creating tokenizer from training data...
+[   0.0s] ✓ Tokenizer created!
+  • 52 unique characters in vocabulary
+
+Example encoding:
+  Text:    "Hello!"
+  Encoded: [14, 30, 37, 37, 40]
+  Decoded: "Hello"
+
+Why this matters:
+The model processes these numerical sequences and learns to predict
+which number (character) should come next in the sequence.
+
+
+
+
+[   0.0s] ┌────────────────────────────┐
+│  STEP 3: Model Architecture │
+└────────────────────────────┘
+
+What is a Transformer?
+A Transformer is a neural network architecture that uses 'attention'
+to understand relationships between different parts of the input.
+
+Our model components:
+
+  ▸ Token Embeddings
+    Convert token IDs to dense vectors
+  ▸ Position Embeddings
+    Add positional information to tokens
+  ▸ Multi-Head Attention
+    Learn relationships between tokens
+  ▸ Feed-Forward Network
+    Process each position independently
+  ▸ Layer Normalization
+    Stabilize training
+  ▸ Residual Connections
+    Help gradients flow during training
+
+
+[   0.0s] Model hyperparameters for this demo:
+  • d_model = 128 - Embedding dimension
+  • n_layers = 3 - Number of transformer blocks
+  • n_heads = 4 - Attention heads per layer
+  • d_ff = 512 - Feed-forward dimension
+  • seq_len = 32 - Sequence length for training
+  • batch_size = 8 - Training batch size
+
+  • Estimated parameters: ~612.9K
+
+Why this matters:
+These components work together to learn complex patterns in text.
+The attention mechanism allows the model to 'focus' on relevant
+parts of the input when predicting the next token.
+
+
+
+
+[   0.0s] ┌──────────────────────────────────┐
+│  STEP 4: Adaptive Training Loop  │
+└──────────────────────────────────┘
+
+What is training?
+Training teaches the model to predict the next token in a sequence.
+The model learns by:
+  1. Making predictions
+  2. Comparing predictions to actual next tokens (loss)
+  3. Adjusting internal parameters to reduce loss
+
+This process is called 'backpropagation' and uses the Adam optimizer.
+
+Adaptive Training:
+We'll train in rounds, increasing epochs until the model learns.
+Target: Loss < 2.5
+
+[   0.0s] ✓ Tokenized 9490 characters into 9460 tokens
+[   0.0s] Initializing model...
+[   0.0s] ✓ Model initialized!
+
+Training configuration:
+  • Learning rate: 0.001
+  • Batches per epoch: 36
+  • Initial epochs: 30
+  • Max epochs: 200
+  • Max time: 180s
+
+
+[   0.0s] 🚀 Starting adaptive training...
+─────────────────────────────────
+
+[   0.0s] 📊 Round 1: Training for 30 epochs...
+[   0.0s] Epoch 6/30 (total: 6): Loss = 4.18 [██████░░░░░░░░░░░░░░][   0.0s] Epoch 12/30 (total: 12): Loss = 4.17 [████████████░░░░░░░░][   0.0s] Epoch 18/30 (total: 18): Loss = 4.18 [██████████████████░░]
+thread 'main' panicked at /nix/store/455g3673cr6bhlr6cgx19nd8s36f69q9-rust-default-1.90.0/lib/rustlib/src/rust/library/alloc/src/slice.rs:519:50:
+capacity overflow
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
