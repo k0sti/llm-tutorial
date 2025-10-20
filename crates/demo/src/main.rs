@@ -6,7 +6,16 @@ use llm_tutorial::{
 use llm_tutorial::data::load_text_file;
 use std::io::{self, Write};
 
+// Global flag for non-interactive mode
+static mut NON_INTERACTIVE: bool = false;
+
 fn main() {
+    // Check for --non-interactive flag
+    let args: Vec<String> = std::env::args().collect();
+    if args.contains(&"--non-interactive".to_string()) {
+        unsafe { NON_INTERACTIVE = true; }
+    }
+
     print_banner();
 
     println!("{}", "\n🎯 Welcome to the Interactive LLM Demo!".bright_cyan().bold());
@@ -63,6 +72,12 @@ fn print_banner() {
 }
 
 fn pause() {
+    unsafe {
+        if NON_INTERACTIVE {
+            println!();
+            return;
+        }
+    }
     println!("\n{}", "Press Enter to continue...".bright_black());
     let mut input = String::new();
     io::stdin().read_line(&mut input).unwrap();
@@ -437,13 +452,14 @@ fn step_6_proof(model: &TransformerLM, tokenizer: &CharTokenizer, original_text:
         gen_words.len().to_string().bright_green()
     );
 
-    // Look for common n-grams
+    // Look for common n-grams (using char indices to avoid UTF-8 boundary issues)
     println!("\n{}", "Looking for learned patterns (3-character sequences):".bright_cyan().bold());
     let mut found_patterns = 0;
 
-    for i in 0..generated.len().saturating_sub(3) {
-        let ngram = &generated[i..i+3];
-        if original_text.contains(ngram) && ngram.chars().all(|c| c.is_alphabetic()) {
+    let gen_chars: Vec<char> = generated.chars().collect();
+    for i in 0..gen_chars.len().saturating_sub(3) {
+        let ngram: String = gen_chars[i..i+3].iter().collect();
+        if original_text.contains(&ngram) && ngram.chars().all(|c| c.is_alphabetic()) {
             if found_patterns < 5 {
                 println!("  {} Found '{}' (appears in training data)",
                     "✓".green(),
@@ -461,7 +477,9 @@ fn step_6_proof(model: &TransformerLM, tokenizer: &CharTokenizer, original_text:
 
     println!("\n{}", "Final generated sample:".bright_cyan().bold());
     println!("{}", "  ┌─────────────────────────────────────────┐".bright_black());
-    for line in textwrap::wrap(&generated[..generated.len().min(300)], 45) {
+    // Use char indices to safely truncate
+    let sample_text: String = generated.chars().take(300).collect();
+    for line in textwrap::wrap(&sample_text, 45) {
         println!("  │ {:<43} │", line);
     }
     println!("  {}", "└─────────────────────────────────────────┘".bright_black());
