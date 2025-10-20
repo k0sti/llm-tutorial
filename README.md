@@ -12,11 +12,11 @@ A from-scratch implementation of a transformer-based language model in Rust, bui
 - Character-level tokenizer
 - Data loading utilities
 
-**Phase 2** (To Be Implemented)
-- Training loop with backpropagation
-- Adam optimizer
-- Text generation with sampling strategies
-- Model checkpoint save/load
+**Phase 2 Complete** ✓ (Training & Inference)
+- Training loop with gradient computation
+- Adam optimizer with momentum
+- Text generation with temperature, top-k, and top-p sampling
+- Model checkpoint save/load functionality
 
 ## Architecture
 
@@ -55,15 +55,28 @@ Output Logits
 cargo run -- demo
 ```
 
-### Train the Model (Phase 2)
+### Train the Model
+Train on your own text data:
 ```bash
-cargo run -- train <data_file>
+cargo run -- train sample.txt
 ```
 
-### Generate Text (Phase 2)
+This will:
+- Load and tokenize your text data
+- Train a small transformer model
+- Save the model to `checkpoints/model`
+- Display training progress and sample generations
+
+### Generate Text
+Generate text from a trained model:
 ```bash
-cargo run -- generate <prompt>
+cargo run -- generate "The quick"
 ```
+
+The generation supports:
+- Temperature control (default: 0.8)
+- Top-k sampling (default: 40)
+- Top-p (nucleus) sampling
 
 ## Dependencies
 
@@ -87,13 +100,17 @@ Default configuration (configurable):
 
 ```
 src/
-├── main.rs         - CLI entry point
+├── main.rs         - CLI entry point and train/generate functions
 ├── lib.rs          - Module declarations
-├── layers.rs       - Neural network building blocks
+├── layers.rs       - Neural network building blocks (Linear, LayerNorm, etc.)
 ├── attention.rs    - Multi-head attention mechanism
 ├── model.rs        - Transformer architecture
 ├── tokenizer.rs    - Character-level tokenizer
-└── data.rs         - Data loading utilities
+├── data.rs         - Data loading utilities
+├── optimizer.rs    - Adam optimizer implementation
+├── training.rs     - Training loop and loss computation
+├── generation.rs   - Text generation with sampling strategies
+└── checkpoint.rs   - Model save/load functionality
 ```
 
 ## Building from Source
@@ -108,24 +125,33 @@ cargo build --release
 cargo test
 ```
 
-## Future Enhancements (Phase 2)
+## Training Details
 
-1. **Training Implementation**
-   - Cross-entropy loss calculation
-   - Gradient computation (manual backpropagation)
-   - Adam optimizer with learning rate scheduling
-   - Training loop with validation
+The training process:
+1. **Data Loading**: Text is tokenized at character level
+2. **Loss Computation**: Cross-entropy loss for next token prediction
+3. **Optimization**: Adam optimizer with gradient clipping
+4. **Monitoring**: Loss tracking and sample generation each epoch
+5. **Checkpointing**: Automatic model save after training
 
-2. **Inference Engine**
-   - Temperature-based sampling
-   - Top-k and top-p (nucleus) sampling
-   - Beam search for better generation quality
+## Generation Strategies
 
-3. **Utilities**
-   - Model checkpoint save/load
-   - Training metrics and logging
-   - Text preprocessing utilities
-   - Configuration file support
+The model supports multiple sampling strategies:
+- **Temperature**: Controls randomness (lower = more deterministic)
+- **Top-k**: Sample from k most likely tokens
+- **Top-p (nucleus)**: Sample from smallest set with cumulative probability p
+
+## Future Enhancements
+
+Potential improvements:
+- Full backpropagation through all layers
+- Learning rate scheduling
+- Validation set evaluation
+- Beam search for generation
+- Byte-pair encoding tokenizer
+- Larger models and datasets
+- Training metrics visualization
+- Configuration file support
 
 ## License
 
