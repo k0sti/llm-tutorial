@@ -119,11 +119,47 @@ src/
 cargo build --release
 ```
 
-## Running Tests
+## Testing
+
+This project includes **comprehensive test coverage** with **164+ tests** covering all modules.
+
+### Test Philosophy
+
+**All tests are separated from implementation code** in the dedicated `tests/` directory. This design choice:
+- Reduces git conflicts when test and implementation are developed by different people
+- Provides clearer responsibility separation
+- Makes tests easier to find and maintain
+- Allows independent evolution of tests and implementation
+
+See [TESTING.md](TESTING.md) for detailed testing guidelines and philosophy.
+
+### Running Tests
 
 ```bash
+# Run all tests
 cargo test
+
+# Run specific test module
+cargo test test_tokenizer
+
+# Run with output
+cargo test -- --nocapture
+
+# Run specific test
+cargo test test_tokenizer::test_encode_decode_round_trip
 ```
+
+### Test Coverage
+
+- **test_tokenizer.rs** - Character tokenizer (18 tests)
+- **test_layers.rs** - Neural network layers (21 tests)
+- **test_attention.rs** - Multi-head attention (19 tests)
+- **test_data.rs** - Data loading (18 tests)
+- **test_model.rs** - Transformer model (23 tests)
+- **test_optimizer.rs** - Adam optimizer (18 tests)
+- **test_training.rs** - Training loop (14 tests)
+- **test_generation.rs** - Text generation (18 tests)
+- **test_checkpoint.rs** - Model persistence (15 tests)
 
 ## Training Details
 

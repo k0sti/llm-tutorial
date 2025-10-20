@@ -67,8 +67,9 @@ impl AdamOptimizer {
         let v_hat = v.mapv(|x| x / (1.0 - self.beta2.powi(self.t as i32)));
 
         // Update parameters
-        *weights = &*weights - &m_hat.mapv(|m_val| m_val * self.learning_rate)
-            / &v_hat.mapv(|v_val| v_val.sqrt() + self.epsilon);
+        // θ = θ - α * m̂ / (√v̂ + ε)
+        let update = &m_hat * self.learning_rate / &v_hat.mapv(|v_val| v_val.sqrt() + self.epsilon);
+        *weights = &*weights - &update;
     }
 
     /// Update bias using Adam algorithm
@@ -100,7 +101,8 @@ impl AdamOptimizer {
         let v_hat = v.mapv(|x| x / (1.0 - self.beta2.powi(self.t as i32)));
 
         // Update parameters
-        *bias = &*bias - &m_hat.mapv(|m_val| m_val * self.learning_rate)
-            / &v_hat.mapv(|v_val| v_val.sqrt() + self.epsilon);
+        // θ = θ - α * m̂ / (√v̂ + ε)
+        let update = &m_hat * self.learning_rate / &v_hat.mapv(|v_val| v_val.sqrt() + self.epsilon);
+        *bias = &*bias - &update;
     }
 }
